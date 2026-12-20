@@ -24,8 +24,6 @@ int printBlock(ModFirmWare::DisplayRegion* region, const char *buffer, int size,
   if (centered)
   {
     x = (gfx->width() - region->getTextWidth(buffer) - region->getTextWidth(unittext)) / 2;
-    logger->debug("HLPER", "text : %d, unit: %d", region->getTextWidth(buffer), region->getTextWidth(unittext));
-    logger->debug("HLPER", "x = %d", x);
   }
   gfx->setCursor(x, y + fh);
   // logger->debug(LOGTAG, "y1 = %d", gfx->getCursorY());

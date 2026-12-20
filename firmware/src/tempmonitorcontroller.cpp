@@ -7,6 +7,8 @@
 using namespace KitchenClock;
 using namespace ModFirmWare;
 
+#define LOGTAG "tmonctl"
+
 #define TEMP_INCREMENT 1.0f
 #define TEMP_SERVO_TICK 1.0f
 #define TEMP_OK_RANGE 2 * TEMP_SERVO_TICK
@@ -38,6 +40,10 @@ void TempMonitorController::activate()
 //******************************************************************************
 {
   setTempProbe(ntcProbe);
+  // #TODO: Remove after testing
+  ntcProbe->setTarget(20);
+  ntcProbe->enableTarget(true);
+  adjustServoRange(20);
   IdleableController::activate();
   region.triggerUpdate();
   display->registerRegion(&region, true);
@@ -157,7 +163,7 @@ void TempMonitorController::updateServo()
 {
   if ((nullptr != ntcProbe) && ntcProbe->isTargetEnabled() && ntcProbe->isReadingValid())
   {
-    servo->moveToPosition(ntcProbe->getTemperatureC());
+    servo->moveToPosition(round(ntcProbe->getTemperatureC()));
   }
 }
 void TempMonitorController::updateRange()

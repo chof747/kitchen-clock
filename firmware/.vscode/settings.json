@@ -8,6 +8,8 @@
     "stdexcept": "cpp",
     "memory": "cpp",
     "random": "cpp",
-    "optional": "cpp"
+    "optional": "cpp",
+    "limits": "cpp",
+    "type_traits": "cpp"
   }
 }

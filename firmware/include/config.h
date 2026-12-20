@@ -34,10 +34,10 @@
 
 //Other board and peripheral definitions
 #define SERVO_PWM_CHANNEL     0  // esp32 internal pwm channel
-#define SERVO_PWM_RESOLUTION 10  // pwm resolution in bit
+#define SERVO_PWM_RESOLUTION 14  // pwm resolution in bit
 #define SERVO_FREQ           50  // frequency of the pwm channel for the servo in Hz
 #define SERVO_MIN_PULSE     500  // minmum pulse width for 0°
-#define SERVO_MAX_PULSE    2500  // maximum pulse width for 180°
+#define SERVO_MAX_PULSE    2700  // maximum pulse width for 180°
 
 //ADC Voltage Divider
 #define ADC_REF_VOLTAGE 3.30f
@@ -86,8 +86,8 @@
 // TODO: Configs that should go later into a config file on the flash memory
 
 #define CONTROLLER_IDLE_TIME 15 IN_SECONDS
-#define DISPLAY_IDLE_TURN_OFF_TIME 60 IN_SECONDS
-#define ESP_IDLE_DEEP_SLEEP_TIME 120 IN_SECONDS
+#define DISPLAY_IDLE_TURN_OFF_TIME 3600 IN_SECONDS
+#define ESP_IDLE_DEEP_SLEEP_TIME 3600 IN_SECONDS
 
 
 #endif //CONFIG_H

@@ -77,7 +77,7 @@ KitchenClock::TempProbe ntcProbe2(&adsSensor, PRB_01_CHL, NTC2_ALPHA, NTC2_BETA,
  * - piezzo buzzer (TODO: add)
  */
 
-ModFirmWare::Servo clock_servo(SERVO_PWM, SERVO_DRV, 
+ModFirmWare::Servo clockServo(SERVO_PWM, SERVO_DRV, 
                                SERVO_PWM_CHANNEL, SERVO_PWM_RESOLUTION, SERVO_FREQ,
                                SERVO_MIN_PULSE, SERVO_MAX_PULSE);
 
@@ -93,7 +93,7 @@ ModFirmWare::TFTDisplay display(DISPLAY_CS, DISPLAY_RS, DISPLAY_RST, DISPLAY_BKL
 
 ModFirmWare::MultiTimer mtimer(5 IN_SECONDS);
 
-KitchenClock::IdleController idleController(&wifi,&display,&clock_servo, ESP_IDLE_DEEP_SLEEP_TIME, &encoder, &rotaryButton, &modeButton);
+KitchenClock::IdleController idleController(&wifi,&display,&clockServo, ESP_IDLE_DEEP_SLEEP_TIME, &encoder, &rotaryButton, &modeButton);
 
 ModFirmWare::Application app("KitchenClock");
 
@@ -120,6 +120,14 @@ namespace KitchenClock
     KitchenClock::StartRegion* startRegion = new KitchenClock::StartRegion(&display,"/pics/logo_61x128.rgb");
     display.setShowAtStartup(startRegion);
     return startRegion;
+  }
+
+  void setupOutput()
+  //***************************************************************************
+  {
+    app.addComponent(&clockServo);
+    clockServo.invert(true);
+
   }
 
   void resetWifiSettings(const char *topic, const char *payload)
