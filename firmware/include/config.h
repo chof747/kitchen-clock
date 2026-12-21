@@ -12,7 +12,10 @@
 #define ADC_00_DRV    8  // Pin driving 3v3 line for ADC 0 (to prevent termister overheat)
 #define ADC_01_DRV    9  // Pin driving 3v3 line for ADC 1 (to prevent termister overheat)
 
-#define MODE_BTN     13  // Mode button pin
+#define PRB_00_CHL    0  // ADC channel of the first probe
+#define PRB_01_CHL    3  // ADC channel of the third probe
+
+#define MODE_BTN      0  // Mode button pin
 #define REN_BTN      10  // Rotary ENcoder click button pin
 #define REN_DAT      11  // Rotery ENcoder data line
 #define REN_CLK      12  // Rotery ENcoder clock line
@@ -31,10 +34,14 @@
 
 //Other board and peripheral definitions
 #define SERVO_PWM_CHANNEL     0  // esp32 internal pwm channel
-#define SERVO_PWM_RESOLUTION 10  // pwm resolution in bit
+#define SERVO_PWM_RESOLUTION 14  // pwm resolution in bit
 #define SERVO_FREQ           50  // frequency of the pwm channel for the servo in Hz
 #define SERVO_MIN_PULSE     500  // minmum pulse width for 0°
-#define SERVO_MAX_PULSE    2500  // maximum pulse width for 180°
+#define SERVO_MAX_PULSE    2700  // maximum pulse width for 180°
+
+//ADC Voltage Divider
+#define ADC_REF_VOLTAGE 3.30f
+#define ADC_R_FIXED 100000      //100k
 
 //Battery Management
 
@@ -55,6 +62,32 @@
 #define PERCENT_LOW 20
 #define PERCENT_VERY_LOW 10
 #define PERCENT_MINIMUM 0
+
+#ifndef IN_SECONDS
+#define IN_SECONDS * 1000
+#endif
+
+#ifndef LOGSPEED
+#define LOGSPEED 115200
+#endif
+
+#define NUM_PROBES 2
+
+//NTC parameters for {const_prefix}
+#define NTC1_ALPHA 0.0006036149946851701f
+#define NTC1_BETA 0.00022519743065172273f
+#define NTC1_GAMMA 7.712048835477529e-09f
+
+//NTC parameters for {const_prefix}
+#define NTC2_ALPHA 0.0006036149946851701f
+#define NTC2_BETA 0.00022519743065172273f
+#define NTC2_GAMMA 7.712048835477529e-09f
+
+// TODO: Configs that should go later into a config file on the flash memory
+
+#define CONTROLLER_IDLE_TIME 15 IN_SECONDS
+#define DISPLAY_IDLE_TURN_OFF_TIME 3600 IN_SECONDS
+#define ESP_IDLE_DEEP_SLEEP_TIME 3600 IN_SECONDS
 
 
 #endif //CONFIG_H
