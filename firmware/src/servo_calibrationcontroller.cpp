@@ -1,6 +1,7 @@
 #include "servo_calibrationcontroller.h"
 #include "servo.h"
 #include "tftdisplay.h"
+#include "config.h"
 
 
 using namespace ModFirmWare;
@@ -33,10 +34,10 @@ void ServoCallibrationController::activate()
   display->registerRegion(&region, true);
   takeOverControls();
 
-  pw = 500;
-  servo->invert(false);
-  servo->setMaxPosition(2700);
-  servo->setMinPosition(500);
+  pw = SERVO_MIN_PULSE;
+  servo->clearCalibration();
+  servo->addCalibrationPoint(SERVO_MIN_PULSE, SERVO_MIN_PULSE);
+  servo->addCalibrationPoint(SERVO_MAX_PULSE, SERVO_MAX_PULSE);
   updatePw();
 }
 
@@ -46,7 +47,6 @@ void ServoCallibrationController::deactivate()
   pw = 2500;
   updatePw();
   servo->disable();
-  servo->invert(true);
   IdleableController::deactivate();
 }
 
@@ -88,6 +88,7 @@ void ServoCallibrationController::onAnyEvent()
 void ServoCallibrationController::updatePw()
 //****************************************************************************************
 {
+  pw = constrain(pw, SERVO_MIN_PULSE, SERVO_MAX_PULSE);
   region.updatePW(pw);
   servo->moveToPosition(pw);
 }
